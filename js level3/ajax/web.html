@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List countries Ajax</title>
+</head>
+<body>
+    <h1 id="title"></h1>
+    <ul id="list"></ul>
+    <script>
+        const h1handle=document.querySelector('h1')
+        const ulhandle=document.querySelector('ul')
+        window.onload=function(){
+            const xhr = new XMLHttpRequest()
+            xhr.open('GET','https://restcountries.com/v3.1/all?fields=name,capital')
+            xhr.send()
+
+            xhr.onload = function(){
+                const data =JSON.parse(xhr.responseText)
+                console.log(data)
+                console.log(xhr.status)
+                h1handle.textContent=`Listing Countries ${data.length}`
+
+                data.forEach((country)=>{
+                    const liTag=document.createElement('li')
+                    liTag.textContent=`${country.name.common}-${country.capital}`
+                    ulhandle.appendChild(liTag)
+                })
+
+            }
+            xhr.onerror=function(){
+
+            }
+        }
+    </script>
+</body>
+</html>

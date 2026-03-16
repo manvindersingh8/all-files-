@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+
+      const {useState}=React
+      function UserAddress(props){
+        const [add,setAdd]=useState('')
+        const [selectedradio,setSelectedradio]=useState('')
+        const handleAdd=(e)=>{
+            setAdd(e.target.value)
+        }
+        function handleAddChange(e){
+            setSelectedradio(e.target.value)
+        }
+        return (
+            <div>
+                <form>
+                    <label>Address</label> <br/>
+                    <textarea value={add} onChange={handleAdd} ></textarea> <br/>
+
+                    <input type="radio" name="address" value='home' checked={selectedradio=='home'}
+                    
+                    onChange={handleAddChange}/>Home
+
+                    <input type="radio" name="address" value='office' checked={selectedradio=='office'} onChange={handleAddChange}/>Office
+
+
+                    </form>
+                </div>
+        )
+      }
+        ReactDOM.createRoot(roothandle).render(<UserAddress/>)
+    </script>
+  </body>
+</html>

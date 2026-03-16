@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>taskbox</title>
+</head>
+<body>
+    <h1>Taskbox</h1>
+    <form onsubmit="handlesubmit(event)">
+        <input type="text" name="title" placeholder="Enter your tasks here">
+    </form>
+    <h2></h2>
+    <ul>
+
+    </ul>
+    <script>
+        const tasks=[]
+        const ulhandle=document.querySelector('ul')
+        const h2handle=document.querySelector('h2')
+      function handlesubmit(e){
+        e.preventDefault()
+        const task={
+            id:Number(new Date()),
+            title:e.target.title.value
+        }
+        tasks.push(task)
+        e.target.reset()
+        const litag=document.createElement('li')
+        litag.textContent=task.title
+        ulhandle.appendChild(litag)
+        h2handle.textContent=`My Tasks ${tasks.length}`
+
+
+        litag.addEventListener('click',function(){
+            ulhandle.removeChild(litag)
+
+
+            const index=tasks.findIndex((arrtask)=>{
+                return arrtask==task.id
+            })
+            tasks.splice(index,1)
+             h2handle.textContent=`My Tasks ${tasks.length}`
+
+        })
+
+      }
+    </script>
+</body>
+</html>

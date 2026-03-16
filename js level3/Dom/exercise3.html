@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>greet  based on time</title>
+</head>
+<body>
+    
+
+
+    <script>
+        const today=new Date()
+        const hours= today.getHours()
+        let result=""
+        if(hours>=0 && hours<=11){
+            result='good morning'
+        }else if(hours>=12 && hours<=17){
+            result='good afternoon'
+        }else{
+            result='good evening'
+        }
+
+        const h1handle=document.createElement('h1')
+        h1handle.textContent=result
+        const body=document.querySelector('body')
+        body.appendChild(h1handle)
+
+
+
+    </script>
+
+    
+</body>
+</html>

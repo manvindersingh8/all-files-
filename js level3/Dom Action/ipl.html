@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1></h1>
+    <ul></ul>
+    <script>
+        const teams=[
+            'chennai super kings',
+            'delhi captials',
+            'kings 11 punjab',
+            'kolkata knight riders',
+            'mumbai indians',
+            'rajasthan royals',
+            'royal challengers bangalore',
+            'surisers hyderabad',
+            'gujrat titans',
+            'lucknow super giants'
+        ]
+        const h1handle=document.querySelector('h1')
+        h1handle.textContent=`Ipl teams list ${teams.length}`
+
+        const ultag=document.querySelector('ul')
+        for(let i=0;i<teams.length;i++){
+           const litag=document.createElement('li')
+           litag.textContent=teams[i].toUpperCase()
+           ultag.appendChild(litag)
+        }
+       
+
+    </script>    
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormEvents</title>
+</head>
+<body>
+    <form onsubmit="submitform(event)">
+        <label for="username">name</label>
+        <input type="text" onfocus="namefocus()" onblur="blurred()" onchange="changeevent()" name="username" id="username">  
+        <input type="submit" name="" id="">
+    </form>
+
+    <script>
+        function namefocus(){
+            console.log('focus event is fired')
+        }
+        function blurred(){
+            console.log('on blur event is fired')
+        }
+        function changeevent(){
+            console.log('onchange event fired')
+        }
+        function submitform(e){
+            e.preventDefault()
+            console.log('submit event fired')
+            console.log(e.target.username.value)
+            
+        }
+
+    </script>
+    
+</body>
+</html>

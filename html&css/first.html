@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            p{
+                font-size: 25px;
+                color: blue;
+            }
+        </style>
+    </head>
+    <body>
+        <p>This is a paragraph</p>
+
+        <script>
+            const para=document.querySelector('p')
+            para.addEventListener('click',function(){
+                para.textContent='You clicked it'
+            })
+        </script>
+    </body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>working with local storage</h1>
+    <script>
+        console.log(localStorage)
+        localStorage.setItem('name','manvinder')
+        localStorage.setItem('city','delhi')
+        localStorage.removeItem('name')
+        console.log(localStorage)
+
+        console.log(localStorage.getItem('city'))
+        localStorage.clear()
+        
+        localStorage.setItem('contact',JSON.stringify({mobile:'564615315',email:'manvinder@gmail.com'}))
+        console.log(localStorage)
+        const parseditem=JSON.parse(localStorage.getItem('contact'))
+        console.log(parseditem)
+    </script>
+    
+</body>
+</html>

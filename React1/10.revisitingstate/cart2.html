@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const { useState } = React;
+      function App(props) {
+        return (
+          <div>
+            <CartPage />
+          </div>
+        );
+      }
+
+      function CartPage(props) {
+        const [product, setProduct] = useState([
+          {
+            id: 1,
+            name: "Laptop",
+            price: 55000,
+            quantity: 1,
+            category: "Electronics",
+            inStock: true,
+          },
+          {
+            id: 2,
+            name: "Wireless Mouse",
+            price: 799,
+            quantity: 2,
+            category: "Electronics",
+            inStock: true,
+          },
+          {
+            id: 3,
+            name: "Mechanical Keyboard",
+            price: 2499,
+            quantity: 1,
+            category: "Electronics",
+            inStock: false,
+          },
+          {
+            id: 4,
+            name: "Headphones",
+            price: 2999,
+            quantity: 1,
+            category: "Accessories",
+            inStock: true,
+          },
+          {
+            id: 5,
+            name: "USB-C Cable",
+            price: 399,
+            quantity: 3,
+            category: "Accessories",
+            inStock: true,
+          },
+          {
+            id: 6,
+            name: "Smartphone",
+            price: 18000,
+            quantity: 1,
+            category: "Electronics",
+            inStock: false,
+          },
+          {
+            id: 7,
+            name: "Office Chair",
+            price: 6500,
+            quantity: 1,
+            category: "Furniture",
+            inStock: true,
+          },
+          {
+            id: 8,
+            name: "Notebook",
+            price: 99,
+            quantity: 5,
+            category: "Stationery",
+            inStock: true,
+          },
+        ]);
+
+        function calcSum() {
+          let sum = 0;
+          product.forEach((ele) => {
+            sum += ele.price * ele.quantity;
+          });
+          return sum;
+        }
+        function removeItem(item) {
+          const result = product.filter((ele) => {
+            return ele.id !== item;
+          });
+          setProduct(result);
+        }
+
+        function increase(item) {
+          const result = product.map((ele) => {
+          if(ele.id==item){
+            return {...ele , ...{quantity:ele.quantity+1}}
+          }else{
+            return {...ele}
+          }
+          });
+          setProduct(result);
+        }
+
+        function decrease(item) {
+          const result = product.map((ele) => {
+            if (ele.id === item) {
+              return { ...ele, quantity: ele.quantity - 1 };
+            }else{
+               return {...ele};
+            }
+            
+          });
+          setProduct(result);
+        }
+        return (
+          <div>
+            <h1>Cart Page {product.length}</h1>
+            {product.map((ele) => {
+              return (
+                <CartItem
+                  key={ele.id}
+                  {...ele}
+                  remover={removeItem}
+                  add={increase}
+                  minus={decrease}
+                />
+              );
+            })}
+            <PriceDetail cartTotal={product.length} cartSum={calcSum()} />
+          </div>
+        );
+      }
+
+      function CartItem(props) {
+        const {
+          id,
+          name,
+          price,
+          category,
+          inStock,
+          quantity,
+          remover,
+          add,
+          minus,
+        } = props;
+
+        return (
+          <div>
+            <b>{name}</b>
+            <h5>Inr {price}</h5>
+            <button disabled={quantity==1}
+              onClick={() => {
+                minus(id);
+              }}
+            >
+              -
+            </button>
+            {quantity}{" "}
+            <button
+              onClick={() => {
+                add(id);
+              }}
+            >
+              +
+            </button>
+            <button
+              onClick={() => {
+                remover(id);
+              }}
+            >
+              {" "}
+              Remove
+            </button>
+            <hr />
+          </div>
+        );
+      }
+
+      function PriceDetail(props) {
+        const { cartTotal, cartSum } = props;
+        return (
+          <div>
+            <h1>Price details</h1>
+            <h5>Total Cart Items {cartTotal}</h5>
+            <h4>Price Total ={cartSum}</h4>
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(roothandle).render(<App />);
+    </script>
+  </body>
+</html>

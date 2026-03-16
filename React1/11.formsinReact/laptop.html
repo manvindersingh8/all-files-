@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+        const {useState}=React
+        function UserLaptop(props){
+            const [user,setUser]=useState('')
+            const [laptop,setLaptop]=useState('')
+            const [isSubmiteed,setIsSubmitted]=useState(false)
+            const brands=['acer','hp','samsung','lenevo','dell','asus']
+            function handleUserChange(e){
+              setUser(e.target.value)
+            }
+            function handleLaptopChange(e){
+              setLaptop(e.target.value)
+            }
+            function handleSubmit(e){
+              e.preventDefault()
+              setIsSubmitted(!isSubmiteed)
+            }
+            return (
+              
+            <div>
+              {isSubmiteed && <h3>{user} has selected {laptop }</h3> }
+                <form onSubmit={handleSubmit}>
+                    <label >Enter your username</label> <br/>
+                    <input type="text" value={user} onChange={handleUserChange}/> <br/>
+
+                    <label>Select preferred laptop</label> <br/>
+                    <select onChange={handleLaptopChange}>
+                        <option value="">Select brand</option>
+                        {
+                            brands.map((ele)=>{
+                                return <option key={ele} value={ele}>{ele}</option>
+                            })
+                        }
+                        </select>
+                        <input type="submit"/>
+                    </form>
+                    </div>
+            )
+
+        }
+        ReactDOM.createRoot(roothandle).render(<UserLaptop/>)
+    </script>
+  </body>
+</html>

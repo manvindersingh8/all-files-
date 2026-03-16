@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="first">
+        <li>Understand requirement</li>
+        <li>Development application</li>
+        <li>deploy application</li>
+
+    </ul>
+    <script>
+        const ultag=document.getElementById('first')
+        console.log(ultag.children)
+        console.log(ultag.firstElementChild)
+        console.log(ultag.lastElementChild)
+        const lastultag=ultag.lastElementChild
+        console.log(lastultag.previousElementSibling)
+        const firstultag=ultag.firstElementChild
+        console.log(firstultag.nextElementSibling)
+
+    </script>
+    
+</body>
+</html>

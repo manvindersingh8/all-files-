@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Read time calculate</title>
+</head>
+<body>
+
+    <H1>Read this paragraph </H1>
+    
+
+    <p>The sun drifts slowly across the horizon and somewhere a bird calls without anyone caring too much about the reason, while a clock ticks on a shelf where dust has gathered like forgotten memories that nobody ever cleans, and a chair creaks though nobody is sitting on it, and in this stream of endless random thoughts we wander from one image to another without purpose, describing scenes, objects, feelings, fragments that flow together in one long tapestry, a paragraph stretched wider than most rivers, containing words about mountains, oceans, clouds, pencils, coffee, laughter, strange corridors, whispers in markets, sudden storms, calm seas, rain falling on tin roofs, music playing in distant cafes, children running with balloons, a traveler waiting for a train that never seems to arrive, a cat staring at the wall as if secrets are hidden in the cracks, a notebook filled with scribbles that make sense only to the writer, streets glowing after rainfall, lanterns drifting upward during festivals, bread baking in aing, calm returning, silence after chaos, voices returning, music playing, drums beating, flutes singing, strings vibrating, dancers moving, painters painting, poets writing, thinkers thinking, builders building, wanderers wandering, seekers searching, children dreaming, elders remembering, and still words flow without end, carrying more and more until they reach the count required, not caring for structure, but only for length, and though the meaning slips in and out like waves, the sound of language itself becomes the story, every sentence piled upon the last, every clause dragging the next, until the weight of a thousand words forms one unbroken stream, where images collide with each other, coffee next to oceans, deserts next to gardens, laughter beside storms, silence beneath fireworks, and so the paragraph stretches, unrolling like a carpet that might never stop, its colors shifting, its textures changing, its threads weaving together endlessly, always promising another phrase, another sound, another glimpse of something ordinary yet strangely alive, because in this randomness lies a rhythm, a pulse, like footsteps walking across the world, carrying books, umbrellas, lanterns, cameras, carrying dreams, fears, songs, carrying the endless need to keep moving forward, and even when fatigue arrives, even when the reader wonders how long it will go on, the words insist on one more image, one more thought, one more turn, until at last, when the count has been met, the paragraph closes gently, like a door shutting softly at the end of a long wandering day.</p>
+
+
+    <script>
+        const phandle=document.querySelector('p')
+        const str=phandle.textContent
+        const words=str.split(' ')
+        const time=Math.ceil(words.length/200)
+
+        const h3handle=document.createElement('h3')
+        h3handle.textContent=`${time} minutes to read this article`
+        const bodyhandle=document.querySelector('body')
+        bodyhandle.appendChild(h3handle)
+        
+
+    
+    </script>
+    
+</body>
+</html>

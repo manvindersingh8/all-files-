@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+
+      const data = {
+        source: "bangalore",
+        destination: "mysore",
+        distance: "140 kms",
+        duration: "3 hours 30 mins",
+      };
+      const { source, destination, distance, duration } = data;
+
+      const ele = (
+        <p>
+          The distance between {source} and {destination} is {distance} and the
+          time taken to travel is {duration}{" "}
+        </p>
+      );
+
+      ReactDOM.render(ele, roothandle);
+    </script>
+  </body>
+</html>

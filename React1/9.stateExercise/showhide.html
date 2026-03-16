@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+        const {useState}=React
+        function Toggler(props){
+            const [status,setStatus]=useState(true)
+            function toggle(){
+                const result=!status
+                setStatus(result)
+            }
+            return (
+                <div>
+                    {status && <p>The morning sky slowly shifted from deep blue to a soft orange as the city began to wake up. Street vendors arranged their stalls, buses rumbled past half-asleep passengers, and the smell of fresh tea drifted through the air. Somewhere between the noise and the calm, the day found its rhythm, reminding everyone that even ordinary moments carry a quiet sense of purpose.</p> }
+                    <button onClick={toggle}>{status? 'Hide' : 'show'}</button>
+                    </div>
+            )
+        }
+        ReactDOM.createRoot(roothandle).render(<Toggler/>)
+    </script>
+  </body>
+</html>

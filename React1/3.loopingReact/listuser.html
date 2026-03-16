@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const users = [
+  { id: 1, name: 'Aarav Sharma' },
+  { id: 2, name: 'Meera Iyer' },
+  { id: 3, name: 'Kabir Singh' },
+  { id: 4, name: 'Ananya Rao' },
+  { id: 5, name: 'Rohan Verma' },
+  { id: 6, name: 'Priya Nair' },
+  { id: 7, name: 'Arjun Reddy' },
+  { id: 8, name: 'Sanya Kapoor' },
+  { id: 9, name: 'Imran Khan' },
+  { id: 10, name: 'Diya Patel' }
+];
+        const ele=(
+            <div>
+                <h1> listing user{users.length}</h1>
+                <ul>
+                    {users.map((ele)=>{
+                        return <li key={ele.id}>{ele.name}</li>
+                    })}
+                    </ul>
+                </div>
+        )
+        
+        const root = ReactDOM.createRoot(roothandle);
+        root.render(ele)
+    </script>
+  </body>
+</html>

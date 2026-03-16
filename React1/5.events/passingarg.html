@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const users = [
+        {
+          id: 1,
+          name: "Aarav Sharma",
+          email: "aarav.sharma@gmail.com",
+          age: 24,
+        },
+        { id: 2, name: "Meera Iyer", email: "meera.iyer@yahoo.com", age: 29 },
+        {
+          id: 3,
+          name: "Kabir Singh",
+          email: "kabir.singh@outlook.com",
+          age: 32,
+        },
+        { id: 4, name: "Ananya Rao", email: "ananya.rao@gmail.com", age: 21 },
+        {
+          id: 5,
+          name: "Rohan Verma",
+          email: "rohan.verma@icloud.com",
+          age: 27,
+        },
+        { id: 6, name: "Priya Nair", email: "priya.nair@gmail.com", age: 34 },
+        { id: 7, name: "Arjun Reddy", email: "arjun.reddy@yahoo.com", age: 28 },
+        {
+          id: 8,
+          name: "Sanya Kapoor",
+          email: "sanya.kapoor@outlook.com",
+          age: 23,
+        },
+        { id: 9, name: "Imran Khan", email: "imran.khan@gmail.com", age: 36 },
+        { id: 10, name: "Diya Patel", email: "diya.patel@icloud.com", age: 20 },
+      ];
+
+      function Userlist(props) {
+        function userInfo(data) {
+          const { name, age, email } = data;
+          alert(
+            `The user name is ${name} and age is ${age} and you can contact the person at ${email}`
+          );
+        }
+
+        return (
+          <div>
+            <ul>
+              {props.data.map((ele) => {
+                return (
+                  <li key={ele.id}>
+                    {ele.name}{" "}
+                    <button
+                      onClick={() => {
+                        userInfo(ele);
+                      }}
+                    >
+                      info
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      }
+
+      const ele = <Userlist data={users} />;
+      const root = ReactDOM.createRoot(roothandle);
+      root.render(ele);
+    </script>
+  </body>
+</html>

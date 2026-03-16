@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const { useState } = React;
+
+
+
+      function EmployeeList(props) {
+        const { data ,removeEmp} = props;
+        return (
+          <div>
+            <h3>Employees</h3>
+            <ul>
+              {data.map((ele) => {
+                return (
+                  <li key={ele.id}>
+                    {ele.name}
+
+                    <button
+                      onClick={() => {
+                        removeEmp(ele.id);
+                      }}
+                    >
+                      Remove emp
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      }
+
+      function EmployeeStats(props) {
+        const { data } = props;
+        const maleEmp = data.filter((ele) => {
+          return ele.gender == "male";
+        });
+        const FemaleEmp = data.filter((ele) => {
+          return ele.gender == "female";
+        });
+        return (
+          <div>
+            <h2>Employee Stats</h2>
+            <table border="1px">
+              <thead>
+                <tr>
+                  <th>Male</th>
+                  <th>Female</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{maleEmp.length}</td>
+                  <td>{FemaleEmp.length}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        );
+      }
+
+      function EmployeeContainer(props) {
+        const [emp, setEmp] = useState([
+          { id: 1, name: "Employee 1", gender: "male" },
+          { id: 2, name: "Employee 2", gender: "male" },
+          { id: 3, name: "Employee 3", gender: "male" },
+          { id: 4, name: "Employee 4", gender: "female" },
+          { id: 5, name: "Employee 5", gender: "female" },
+        ]);
+
+
+        function removeEmp(id) {
+          const result = emp.filter((ele) => {
+            return ele.id !== id;
+          });
+          setEmp(result);
+        }
+
+
+        return (
+          <div>
+            <h2>Employee list</h2>
+            <EmployeeList data={emp} removeEmp={removeEmp} />
+            <EmployeeStats data={emp} />
+          </div>
+        );
+      }
+      ReactDOM.createRoot(roothandle).render(<EmployeeContainer />);
+    </script>
+  </body>
+</html>

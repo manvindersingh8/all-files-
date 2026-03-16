@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>React CDN</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+
+      const user1 = {
+        name: "user1",
+        email: "user1@example.com",
+        pic: "https://i.pravatar.cc/150?img=1",
+      };
+
+      const user2 = {
+        name: "user2",
+        email: "user2@example.com",
+        pic: "https://i.pravatar.cc/150?img=2",
+      };
+
+      const user3 = {
+        name: "user3",
+        email: "user3@example.com",
+        pic: "https://i.pravatar.cc/150?img=3",
+      };
+
+      const user4 = {
+        name: "user4",
+        email: "user4@example.com",
+        pic: "https://i.pravatar.cc/150?img=4",
+      };
+
+      function Userinfo(props){
+        return (
+            <div>
+                <h1>{props.name}</h1>
+                <img src={props.avatar}/>
+                </div>
+        )
+      }
+
+      const ele=<div>
+        <Userinfo name={user1.name} avatar={user1.pic} />
+        <Userinfo name={user3.name} avatar={user3.pic} />
+        <Userinfo name={user4.name} avatar={user4.pic} />
+        
+        </div>
+    const root=ReactDOM.createRoot(roothandle)
+    root.render(ele)
+    </script>
+  </body>
+</html>

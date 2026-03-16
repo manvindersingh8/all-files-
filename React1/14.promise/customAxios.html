@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const url= 'https://jsonplaceholder.typicode.com/usrs'
+
+        const myProgram={
+            get:function(link){
+                const promiseObj=new Promise((resolve,reject)=>{
+                    const xhr= new XMLHttpRequest()
+                    xhr.open('GET',link)
+                    xhr.send ()
+                    xhr.onload=function(){
+                        const data=JSON.parse(xhr.responseText)
+                        resolve(data)
+                    }
+                    xhr.onerror=function(){
+                        reject(new Error('The page dint load up'))
+                    }
+                })
+                return promiseObj
+            }
+        }
+        myProgram.get(url)
+        .then((response)=>{
+            console.log(response)
+        })
+        .catch((err)=>{
+            console.log(err.message)
+        })
+
+    </script>
+</body>
+</html>

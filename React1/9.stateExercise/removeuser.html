@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const {useState}=React
+      const profiles = [
+  { id: 1, name: "Aarav Sharma", email: "aarav.sharma@gmail.com", age: 24 },
+  { id: 2, name: "Meera Iyer", email: "meera.iyer@gmail.com", age: 28 },
+  { id: 3, name: "Kabir Singh", email: "kabir.singh@gmail.com", age: 31 },
+  { id: 4, name: "Ananya Rao", email: "ananya.rao@gmail.com", age: 26 },
+  { id: 5, name: "Rohan Verma", email: "rohan.verma@gmail.com", age: 29 }
+];
+
+        function UserList(props){
+            const [users,setUsers]=useState(profiles)
+            const removeUser=(id)=>{
+               const confirmRemove=confirm('Are you sure')
+               if(confirmRemove){
+                 const result=users.filter((ele)=>{
+                    return ele.id !==id
+                })
+                setUsers(result)
+               }
+            }
+
+            return (
+                <div>
+                    <h1>Lising users -- {users.length}</h1>
+                    <ul>
+                        {users.map((ele)=>{
+                            return <li key={ele.id}>{ele.name} <button onClick={()=>{
+                                removeUser(ele.id)
+                            }}>Remove user</button></li>
+                        })}
+                        </ul>
+                    </div>
+            )
+        }
+        ReactDOM.createRoot(roothandle).render(<UserList/>)
+    </script>
+  </body>
+</html>

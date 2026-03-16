@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button>remove</button>
+    <h1>Social media Links</h1>
+    <a href="https://www.facebook.com/">Facebook</a>
+    <a href="https://www.instagram.com/">Instagram</a>
+    <a href="https://in.linkedin.com/">LinkedIn</a>
+
+
+
+
+
+
+    <script>
+        const btn=document.querySelector('button')
+        const body=document.querySelector('body')
+
+        btn.addEventListener('click',function(){
+            body.removeChild(btn)
+        })
+
+        const aHandle=document.querySelectorAll('a')
+        for(let i=0;i<aHandle.length;i++){
+            aHandle[i].setAttribute('target','_blank')
+        }
+
+
+
+    </script>
+    
+</body>
+</html>

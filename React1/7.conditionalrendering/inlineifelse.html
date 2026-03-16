@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+        function App(props){
+            const items=[ ',',,,]
+            return (
+                <div>
+                    <h3>Cart Page  </h3>
+                    <CartStatus data={items}/>
+                </div>
+            )
+        }
+
+        function CartStatus(props){
+            const {data}=props  
+            return (
+                <div>
+                    {
+                        data.length===0 ? <p>Your cart is empty </p>:<h2>You have {data.length} items in your cart</h2>
+                    }
+                    </div>
+            )
+        }
+        ReactDOM.createRoot(roothandle).render(<App/>)
+    </script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bhosdike kya hai</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const {useState,useEffect}=React
+      
+
+      function Sample(props){
+        const [count,setCount]=useState(1)
+        const increment=()=>{
+            setCount(count+1)
+        }
+        useEffect(()=>{
+            alert('run once')
+        },[])
+        
+        return (
+            <div>
+                <h1>You have booked {count} tickets</h1>
+                <button onClick={increment}>+</button>
+                </div>
+        )
+        
+      }
+        ReactDOM.createRoot(roothandle).render(<Sample/>)
+    </script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>React CDN</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+
+      const profile = {
+        firstName: "Manvinder",
+        email: "manvinder@example.com",
+        randomPic: "https://i.pravatar.cc/150",
+      };
+      const {firstName,email,randomPic}=profile
+      function User(props){
+        
+        return (
+            <div>
+                <img src={props.avatar}/>
+                <h3>{props.name}</h3>
+                <h2>{props.contactEmail}</h2>
+                </div>
+        )
+      }
+
+      const ele=<User name={firstName} contactEmail={email} avatar={randomPic} />
+
+      const root=ReactDOM.createRoot(roothandle)
+      root.render(ele)
+    </script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1{
+            font-size: 100px;
+            text-align: center;
+        }
+        button{
+            font-size: 30px;
+            border-bottom-color: red;
+            border-bottom-width: thick;
+            border-radius: 10%;
+           
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="count">0</h1>
+    <button id="up">up</button>
+    <button id="reset">reset</button>
+     <button id="down">down</button>
+    <script>
+        const counthandle=document.getElementById('count')
+        const upbtn=document.getElementById('up')
+        const downbtn=document.getElementById('down')
+        const resetbtn=document.getElementById('reset')
+        upbtn.addEventListener('click',function(){
+            counthandle.textContent=parseInt(counthandle.textContent)+1
+        })
+         downbtn.addEventListener('click',function(){
+            counthandle.textContent=parseInt(counthandle.textContent)-1
+        })
+        resetbtn.addEventListener('click',function(){
+            counthandle.textContent='0'
+        })
+
+    </script>
+</body>
+</html>

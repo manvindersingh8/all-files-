@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const { useState } = React;
+      function SearchBox(props) {
+        const [user, setUser] = useState("");
+        const [bio,setbio]=useState('')
+        const handleusername = (e) => {
+          setUser(e.target.value);
+        };
+        const handlebio=(e)=>{
+            setbio(e.target.value)
+        }
+        const handlesubmit=(e)=>{
+            e.preventDefault()
+            alert(`${user} name has ${user.length} characters`)
+        }
+        return (
+          <div>
+            <h1>{user}</h1>
+            <h1>{bio}</h1>
+            {" "}
+
+            <form onSubmit={handlesubmit}>
+            <label>Username</label>
+            <input type="text" value={user} onChange={handleusername} /> <br/>
+
+            <label>Bio</label>
+            <textarea value={bio} onChange={handlebio}></textarea> <br/>
+
+            <input type="submit"/>
+             </form>
+          </div>
+        );
+      }
+      ReactDOM.createRoot(roothandle).render(<SearchBox />);
+    </script>
+  </body>
+</html>

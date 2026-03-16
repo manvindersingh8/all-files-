@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const { useState } = React;
+        function ArticleList(props){
+            const [status,setStatus]=useState(true)
+            
+            const {title,body}=props
+            function toggle(){
+                setStatus(!status)
+            }
+            return (
+                <div>
+                    {status && <p>{body}</p> }
+                    <button onClick={toggle}>{status ? "Hide" : "Show"}-{title}</button>
+                    </div>
+            )
+        }
+      function App(props) {
+        const posts = [
+          {
+            title: "A Quiet Morning",
+            body: "The morning sky slowly shifted from deep blue to soft orange as the city woke up. Street vendors prepared their stalls, birds circled above the rooftops, and the air felt calm before the rush of the day began.",
+          },
+          {
+            title: "City in Motion",
+            body: "Traffic lights blinked in rhythm while people hurried across intersections with coffee in hand. Every sound, from footsteps to car horns, blended into the steady heartbeat of the city.",
+          },
+          {
+            title: "Small Wins",
+            body: "Sometimes progress comes in small steps that are easy to overlook. Finishing a task, learning something new, or simply staying consistent can quietly build momentum over time.",
+          },
+          {
+            title: "Evening Reflections",
+            body: "As the sun dipped below the horizon, the streets softened and conversations slowed. Lights turned on one by one, and the day gently folded itself into night.",
+          },
+          {
+            title: "Power of Focus",
+            body: "When distractions fade and attention sharpens, even difficult problems feel manageable. Focus has a way of turning complexity into clarity.",
+          },
+        ];
+          return (
+            <div>
+                <h1>Listing Articles</h1>
+                {
+                    posts.map((ele,i)=>{
+                        return <ArticleList key={i} {...ele}/>
+                    })
+                }
+                </div>
+          )
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      }
+      ReactDOM.createRoot(roothandle).render(<App/>)
+    </script>
+  </body>
+</html>

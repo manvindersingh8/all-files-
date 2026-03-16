@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1></h1>
+    <form onsubmit="stringsub(event)">
+        <label for="username">what is your name</label>
+        <input type="text" id="username">
+        <input type="submit" >
+    </form>
+
+    <script>
+        const h1handle=document.querySelector('h1')
+        function stringsub(e){
+            e.preventDefault()
+            const value1=e.target.username.value
+            console.log(value1)
+            const char=value1.split('')
+            const word=value1.split(' ')
+            h1handle.textContent=`The input has ${char.length} character and ${word.length} words`
+
+        }
+
+    </script>
+    
+</body>
+</html>

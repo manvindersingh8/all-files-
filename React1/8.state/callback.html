@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const {useState}=React
+      function Counter(props){
+        const [count,setState]=useState(0)
+        const increment=()=>{
+            setState(count+1)
+        }
+        const decrement=()=>{
+            if(count>0){
+                setState(count-1)
+            }
+        }
+        const reset=()=>{
+            if(count>0){
+                const result=confirm('Are you sure?')
+                if(result){
+                    setState(0)
+                }
+            }
+        }
+
+        return (
+          <div>
+            <h1>{count}</h1>
+            <button onClick={increment}>+1</button>
+            <button onClick={decrement}>-1</button>
+             <button onClick={reset}>Reset</button>
+            </div>
+            
+        )
+      }
+        ReactDOM.createRoot(roothandle).render(<Counter/>)
+    </script>
+  </body>
+</html>

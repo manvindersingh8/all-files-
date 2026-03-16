@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="whatday()">Click me for date</button>
+    <script>
+        const bodyhandle=document.querySelector('body')
+        function whatday(){
+            const days=['sunday','monday','tuesday','wednesday','thurday','friday','satudays']
+            const today=new Date().getDay()
+            
+            const h1handle=document.createElement('h1')
+            h1handle.textContent=days[today]
+            bodyhandle.appendChild(h1handle)
+        }
+
+    </script>
+</body>
+</html>

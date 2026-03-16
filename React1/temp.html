@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini app</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const { useState, useEffect } = React;
+      const usersData = [
+        {
+          id: 1,
+          name: "Aarav Sharma",
+          email: "aarav@gmail.com",
+          gender: "male",
+          orders: [120, 340, 560],
+          isActive: true,
+        },
+        {
+          id: 2,
+          name: "Meera Iyer",
+          email: "meera@gmail.com",
+          gender: "female",
+          orders: [220],
+          isActive: false,
+        },
+        {
+          id: 3,
+          name: "Kabir Singh",
+          email: "kabir@gmail.com",
+          gender: "male",
+          orders: [99, 150],
+          isActive: true,
+        },
+        {
+          id: 4,
+          name: "Ananya Rao",
+          email: "ananya@gmail.com",
+          gender: "female",
+          orders: [],
+          isActive: true,
+        },
+      ];
+
+      function App(props) {
+        const [customers, setData] = useState([]);
+        const [search, setSearch] = useState("");
+        const [loading, setLoading] = useState(true);
+        const removeUser = (id) => {
+          const result = customers.filter((ele) => {
+            return ele.id !== id;
+          });
+          setData(result);
+        };
+        const filteredCustomers = customers.filter((ele) => {
+          return (
+            ele.name.toLowerCase().includes(search) ||
+            ele.email.toLowerCase().includes(search)
+          );
+        });
+        function addUser(data) {
+          setData([...customers, data]);
+        }
+
+        useEffect(() => {
+          document.title = `Visible Users: ${filteredCustomers.length}`;
+        }, [filteredCustomers]);
+
+        useEffect(() => {
+          const timer = setTimeout(() => {
+            setData(usersData);
+            setLoading(false);
+          }, 5000);
+
+          return () => clearTimeout(timer);
+        }, []);
+        if (loading) {
+          return <h2>Loading...</h2>;
+        }
+
+        return (
+          <div>
+            <h1>User Dashboard</h1>
+            <Search search={search} setSearch={setSearch} />
+            <h2>Total User - {filteredCustomers.length}</h2>
+            <h3>{new Date().toDateString()}</h3>
+            <UserForm customer={customers} addUser={addUser} />
+            {filteredCustomers.map((ele) => {
+              return (
+                <UserCard key={ele.id} data={ele} removeUser={removeUser} />
+              );
+            })}
+            <UserStats customer={filteredCustomers} />
+          </div>
+        );
+      }
+
+      function UserCard(props) {
+        const [status, setStatus] = useState(false);
+
+        const { data, removeUser } = props;
+
+        function toggle() {
+          setStatus(!status);
+        }
+        return (
+          <div>
+            <h2>{data.name}</h2>
+            <h3>{data.email}</h3>
+            <h4>{data.gender}</h4>
+
+            {data.orders.length === 0 ? (
+              <h3>No orders Yet </h3>
+            ) : (
+              <h3>Orders Count-{data.orders.length}</h3>
+            )}
+            {data.isActive ? (
+              <div>
+                <h4>Is Active</h4>
+                <button onClick={toggle}>
+                  {status ? "Hide orders" : "Show orders"}
+                </button>
+                {status && (
+                  <ul>
+                    {data.orders.map((ele, i) => {
+                      return <li key={i}>{ele}</li>;
+                    })}
+                  </ul>
+                )}
+              </div>
+            ) : (
+              <h4>Not active</h4>
+            )}
+            <button
+              onClick={() => {
+                removeUser(data.id);
+              }}
+            >
+              Remove user
+            </button>
+
+            <hr />
+            <hr />
+          </div>
+        );
+      }
+
+      function UserStats(props) {
+        const { customer } = props;
+        function sumOrders(customer) {
+          let sum = 0;
+          for (const key of customer) {
+            for (const value of key.orders) {
+              sum += value;
+            }
+          }
+          return sum;
+        }
+        function maleCount(customer) {
+          let result = customer.filter((user) => {
+            return user.gender === "male";
+          });
+          return result.length;
+        }
+        function FemaleCount(customer) {
+          let result = customer.filter((user) => {
+            return user.gender === "female";
+          });
+          return result.length;
+        }
+        function activeCount(customer) {
+          let count = customer.filter((ele) => ele.isActive);
+          return count.length;
+        }
+        return (
+          <div>
+            {customer.length !== 0 && (
+              <div>
+                <h1>User Stats Dashboard</h1>
+                <h2>Customer Count={customer.length}</h2>
+                <h2>Total Order={sumOrders(customer)}</h2>
+                <h2>Male Count={maleCount(customer)}</h2>
+                <h2>Female Count={FemaleCount(customer)}</h2>
+                <h2>Active Users={activeCount(customer)}</h2>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      function UserForm(props) {
+        const { addUser } = props;
+        const [name, setName] = useState("");
+        const [email, setEmail] = useState("");
+        const [gender, setGender] = useState("");
+        const [active, setActive] = useState(false);
+
+        function handleNameChange(e) {
+          const result = e.target.value;
+          setName(result);
+        }
+        function handleEmailChange(e) {
+          const result = e.target.value;
+          setEmail(result);
+        }
+
+        function handleGenderChange(e) {
+          const result = e.target.value;
+          setGender(result);
+        }
+
+        function toggleCheck(e) {
+          setActive(e.target.checked);
+        }
+        function handleSubmit(e) {
+          e.preventDefault();
+          if (!name || !email || !gender) {
+            alert("All fields are required");
+            return;
+          }
+          const user = {
+            id: Date.now(), // unique id
+            name: name,
+            email: email,
+            gender: gender,
+            orders: [], // required by UserCard & Stats
+            isActive: active,
+          };
+          addUser(user);
+          console.log(user);
+          setName("");
+          setEmail("");
+          setGender("");
+          setActive(false);
+        }
+
+        return (
+          <div>
+            <h2>Add User Form</h2>
+            <form onSubmit={handleSubmit}>
+              <label>Enter name</label> <br />
+              <input type="text" value={name} onChange={handleNameChange} />
+              <br />
+              <label>Email</label> <br />
+              <input
+                type="email"
+                value={email}
+                onChange={handleEmailChange}
+              />{" "}
+              <br />
+              <label>Gender</label> <br />
+              <input
+                type="radio"
+                name="gender"
+                value="male"
+                onChange={handleGenderChange}
+              />
+              Male
+              <input
+                type="radio"
+                name="gender"
+                value="female"
+                onChange={handleGenderChange}
+              />
+              Female <br />
+              <label>Is User Active</label> <br />
+              <input
+                type="checkbox"
+                checked={active}
+                onChange={toggleCheck}
+              />{" "}
+              <br />
+              <button type="submit">Submit</button>
+            </form>
+          </div>
+        );
+      }
+
+      function Search(props) {
+        const { search, setSearch } = props;
+
+        function searchChange(e) {
+          const result = e.target.value.toLowerCase();
+          setSearch(result);
+        }
+        return (
+          <div>
+            <input
+              type="text"
+              value={search}
+              placeholder="Search by name or email"
+              onChange={searchChange}
+            />
+          </div>
+        );
+      }
+      ReactDOM.createRoot(roothandle).render(<App />);
+    </script>
+  </body>
+</html>

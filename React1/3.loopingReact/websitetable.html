@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const links = [
+        { id: 1, name: "Google", url: "https://www.google.com" },
+        { id: 2, name: "YouTube", url: "https://www.youtube.com" },
+        { id: 3, name: "Amazon", url: "https://www.amazon.in" },
+        { id: 4, name: "Flipkart", url: "https://www.flipkart.com" },
+        { id: 5, name: "Twitter", url: "https://www.twitter.com" },
+        { id: 6, name: "Facebook", url: "https://www.facebook.com" },
+        { id: 7, name: "Instagram", url: "https://www.instagram.com" },
+        { id: 8, name: "Reddit", url: "https://www.reddit.com" },
+        { id: 9, name: "Netflix", url: "https://www.netflix.com/in" },
+        { id: 10, name: "Wikipedia", url: "https://www.wikipedia.org" },
+      ];
+
+      const ele = (
+        <table border='1px'>
+          <thead>
+            <tr>
+              <th>Index</th>
+              <th>Name</th>
+              <th>Url</th>
+            </tr>
+          </thead>
+          <tbody>
+            {links.map((ele,i)=>{
+              return(
+                <tr key={i}>
+                <td>{ele.id}</td>
+                <td>{ele.name}</td>
+                <td><a href={ele.url}>{ele.name}</a></td>
+                </tr>
+              )
+              
+            })}
+          </tbody>
+        </table>
+      );
+      const root = ReactDOM.createRoot(roothandle);
+      root.render(ele);
+    </script>
+  </body>
+</html>

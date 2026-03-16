@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.23/lodash.min.js"></script>
+
+
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const {useState}=React
+     
+      const data = [
+  // ----- 1 ORDER (15 customers) -----
+  { Phone: 9001000001, Name: "Rohit Verma", Amount: 210 },
+  { Phone: 9001000002, Name: "Ayesha Khan", Amount: 155 },
+  { Phone: 9001000003, Name: "Kunal Mehta", Amount: 180 },
+  { Phone: 9001000004, Name: "Simran Kaur", Amount: 230 },
+  { Phone: 9001000005, Name: "Aditya Joshi", Amount: 120 },
+  { Phone: 9001000006, Name: "Neel Shah", Amount: 195 },
+  { Phone: 9001000007, Name: "Pooja Iyer", Amount: 170 },
+  { Phone: 9001000008, Name: "Manish Tiwari", Amount: 250 },
+  { Phone: 9001000009, Name: "Riya Malhotra", Amount: 145 },
+  { Phone: 9001000010, Name: "Nikhil Jain", Amount: 220 },
+  { Phone: 9001000011, Name: "Sonal Patil", Amount: 160 },
+  { Phone: 9001000012, Name: "Varun Arora", Amount: 275 },
+  { Phone: 9001000013, Name: "Anjali Gupta", Amount: 130 },
+  { Phone: 9001000014, Name: "Harsh Vardhan", Amount: 205 },
+  { Phone: 9001000015, Name: "Megha Kulkarni", Amount: 190 },
+
+  // ----- 2 ORDERS (10 customers = 20 orders) -----
+  { Phone: 9002000001, Name: "Amit Patel", Amount: 120 },
+  { Phone: 9002000001, Name: "Amit Patel", Amount: 180 },
+
+  { Phone: 9002000002, Name: "Neha Singh", Amount: 140 },
+  { Phone: 9002000002, Name: "Neha Singh", Amount: 210 },
+
+  { Phone: 9002000003, Name: "Rahul Khanna", Amount: 155 },
+  { Phone: 9002000003, Name: "Rahul Khanna", Amount: 190 },
+
+  { Phone: 9002000004, Name: "Sneha Reddy", Amount: 165 },
+  { Phone: 9002000004, Name: "Sneha Reddy", Amount: 225 },
+
+  { Phone: 9002000005, Name: "Vikram Rao", Amount: 110 },
+  { Phone: 9002000005, Name: "Vikram Rao", Amount: 160 },
+
+  { Phone: 9002000006, Name: "Kriti Bansal", Amount: 135 },
+  { Phone: 9002000006, Name: "Kriti Bansal", Amount: 175 },
+
+  { Phone: 9002000007, Name: "Suresh Kumar", Amount: 200 },
+  { Phone: 9002000007, Name: "Suresh Kumar", Amount: 240 },
+
+  { Phone: 9002000008, Name: "Ishita Sen", Amount: 150 },
+  { Phone: 9002000008, Name: "Ishita Sen", Amount: 210 },
+
+  { Phone: 9002000009, Name: "Mohit Agarwal", Amount: 130 },
+  { Phone: 9002000009, Name: "Mohit Agarwal", Amount: 190 },
+
+  { Phone: 9002000010, Name: "Ankur Chawla", Amount: 170 },
+  { Phone: 9002000010, Name: "Ankur Chawla", Amount: 230 },
+
+  // ----- 3 ORDERS (10 customers = 30 orders) -----
+  ...[
+    "Rakesh Sharma","Priya Nair","Sanjay Gupta","Divya Malhotra",
+    "Arjun Kapoor","Meenal Agarwal","Farhan Ali","Pallavi Joshi",
+    "Ritu Saxena","Karan Malhotra"
+  ].flatMap((name,i)=>[
+    { Phone: 9003000001+i, Name:name, Amount:120 },
+    { Phone: 9003000001+i, Name:name, Amount:170 },
+    { Phone: 9003000001+i, Name:name, Amount:220 }
+  ]),
+
+  // ----- 4 ORDERS (10 customers = 40 orders) -----
+  ...[
+    "Sunil Mehra","Alka Bhat","Naveen Kulkarni","Shweta Pandey",
+    "Yogesh Mishra","Tanvi Deshpande","Vishal Arora",
+    "Rohini Ghosh","Ankit Sood","Bhavya Jain"
+  ].flatMap((name,i)=>[
+    { Phone: 9004000001+i, Name:name, Amount:100 },
+    { Phone: 9004000001+i, Name:name, Amount:150 },
+    { Phone: 9004000001+i, Name:name, Amount:200 },
+    { Phone: 9004000001+i, Name:name, Amount:250 }
+  ]),
+
+  // ----- 5+ ORDERS (10 customers = 95 orders approx) -----
+  ...[
+    "Rajesh Iyer","Pooja Malhotra","Deepak Sinha","Anita Kulkarni",
+    "Vikas Jain","Shalini Verma","Ajay Desai","Neeraj Bansal",
+    "Kavita Rao","Rohan Mehta"
+  ].flatMap((name,i)=>
+    Array.from({length:9 + (i%2)},(_,j)=>({
+      Phone: 9005000001+i,
+      Name:name,
+      Amount: 100 + j*15
+    }))
+  )
+]
+
+          //helper functon 
+          const totalSum=(arr)=>{
+            let sum=0
+            for(const key of arr ){
+              sum+=key.Amount
+            }
+            return sum
+          }
+          const uniqueCustomers=(arr)=>{
+            let result= _.uniqBy(arr,'Phone')
+            return result
+          }
+          const showDetails=(customer)=>{
+            const ordersCount=data.filter(ele=>ele.Phone===customer.Phone)
+            const orderTotal=totalSum(ordersCount)
+              alert(`Name-${customer.Name}
+              Orders-${ordersCount.length}
+              Order Total - ${orderTotal}`)
+          }
+          
+          
+        function App(props){
+          const [customers,setCustomers]=useState(data)
+          return (
+            <div>
+              <h1>Customer Dashboard</h1>
+              <Stats customers={customers}/>
+              <TableContainer customers={customers} showDetails={showDetails}/>
+              <OrdersContainer customers={customers}/>
+              </div>
+          )
+        }
+
+        function Stats(props){
+          const {customers}=props
+          return <div>
+            <StatsItem count={customers.length} text='Orders'/>
+            <StatsItem count={totalSum(customers)} text='Amount'/>
+            <StatsItem count={uniqueCustomers(customers).length} text='Unique Customers'/>
+            </div>
+        }
+
+        function StatsItem(props){
+          const {count,text}=props
+          return (
+            <div>
+              <h2>{count}</h2>
+              <h2>{text}</h2>
+              </div>
+          )
+        }
+
+        function TableContainer(props){
+          const [term ,setTerm]=useState('')
+          const {customers, showDetails}=props
+          const  handleChange=(e)=>{
+            const result=e.target.value
+            setTerm(result) 
+          }
+
+          const filteredUniqueCustomers=()=>{
+              let arr=uniqueCustomers(customers)
+              const result=arr.filter((ele)=>{
+                return ele.Name.toLowerCase().includes(term) || ele.Phone.toString().includes(term)
+              })
+              return result
+            }
+
+          return (
+            <div>
+              <h1>Unique customer listings - {uniqueCustomers(customers).length}</h1>
+              <Search term={term} handleChange={handleChange} />
+              <Table customers={filteredUniqueCustomers()} showDetails={showDetails} />
+              </div>
+          )
+        }
+
+        function Table(props){
+          const {customers , showDetails}=props
+          return (
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Show</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {customers.map((ele)=>{
+                    return <tr key={ele.Phone}>
+                      <td>{ele.Name}</td>
+                      <td>{ele.Phone}</td>
+                      <td><button onClick={()=>{
+                        showDetails(ele)
+                      }}>show</button></td>
+                      </tr>
+                  })}
+                  </tbody>
+              </table>
+          )
+        }
+        
+        function Search(props){
+          const {term,handleChange}=props
+          return <div>
+            <input type="text" value={term} onChange={handleChange} placeholder='search by mob or name'/>
+            </div>
+        }
+
+        function OrdersContainer(props){
+          const{customers}=props
+          const cusomterFrequency=()=>{
+            const uniqueData=uniqueCustomers(customers)
+            let frequency={1:0,2:0,3:0,4:0,'5+':0}
+            uniqueData.forEach((ele)=>{
+              const customerOrders=customers.filter((cust)=>{
+                return cust.Phone===ele.Phone
+              })
+              if(customerOrders.length>=5){
+                frequency['5+']++
+              }else{
+                frequency[customerOrders.length]++
+              }
+            })
+            return frequency 
+          }
+
+          return (
+            <div>
+              <h2>Order Distribution</h2>
+              <OrderTable  data={cusomterFrequency()}/>
+              </div>
+          )
+        }
+        
+        function OrderTable(props){
+          const {data}=props
+          return (
+            <table>
+              <thead>
+                <tr><th>No of order</th>
+                  <th>Order Count</th>
+                 </tr>
+                </thead>
+                <tbody>
+                  {Object.keys(data).map((ele,i)=>{
+                    return <tr key={i}>
+                     <td>{ele}</td>
+                     <td>{data[ele]}</td>
+                      </tr>
+                  })}
+                  </tbody>
+              </table>
+          )
+        }
+        ReactDOM.createRoot(roothandle).render(<App/>)
+    </script>
+  </body>
+</html>

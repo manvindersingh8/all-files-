@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const tasks = [
+        { id: 1, title: "Task 1", isCompleted: true },
+        { id: 2, title: "Task 2", isCompleted: true },
+        { id: 3, title: "Task 3", isCompleted: false },
+        { id: 4, title: "Task 4", isCompleted: true },
+        { id: 5, title: "Task 5", isCompleted: false },
+        { id: 6, title: "Task 6", isCompleted: true },
+        { id: 7, title: "Task 7", isCompleted: false },
+        { id: 8, title: "Task 8", isCompleted: true },
+        { id: 9, title: "Task 9", isCompleted: false },
+        { id: 10, title: "Task 10", isCompleted: true },
+      ];
+      const completed = tasks.filter((ele) => ele.isCompleted);
+      function Tasklist(props) {
+        return (
+          <div>
+            <ul>
+              {props.data.map((ele) => {
+                return <li key={ele.id}>{ele.title}</li>;
+              })}
+            </ul>
+          </div>
+        );
+      }
+
+      const ele = <Tasklist data={completed} />;
+      const root = ReactDOM.createRoot(roothandle);
+      root.render(ele);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,2 @@
+const source='bangalore', destination='mysore', distance=140, duration='2 hours'
+console.log(`The distance between ${source} and ${destination} is ${distance} and the journey would take around ${duration}`)

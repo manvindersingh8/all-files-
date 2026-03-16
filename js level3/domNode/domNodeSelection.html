@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>selection</title>
+</head>
+<body>
+    <h1 id="first">Hellow world</h1>
+    <h2 class="second">whats up</h2>
+    <h2 class="second">whatever</h2>
+
+
+    <h1>Completed tasks</h1>
+
+    <ul>
+        <li>Understand requirement</li>
+        <li>Development application</li>
+        <li>deploy application</li>
+    </ul>
+
+
+
+
+
+
+    <script>
+        const h1handle=document.getElementById('first')
+        h1handle.textContent='maira pochu'
+
+       const h2handle=document.getElementsByClassName('second')
+       for(i=0;i<h2handle.length;i++){
+       h2handle[i].style.fontFamily='arial'
+       }
+
+       const liHandle=document.getElementsByTagName('li')
+
+       for(const ele of liHandle){
+        ele.style.textDecoration='line-through'
+       }
+      
+    </script>
+    
+</body>
+</html>

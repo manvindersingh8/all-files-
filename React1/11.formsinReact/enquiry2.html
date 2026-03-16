@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/validator/13.15.15/validator.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const {useState}=React
+      function Form(props){
+        const [user,setUser]=useState('')
+        const [email,setEmail]=useState('')
+        const [message,setMessage]=useState('')
+        const [option,setOption]=useState('')
+        const [isGender,setGender]=useState('')
+        const [isChecked,setIsChecked]=useState(false)
+        const [msgInfo,setMsgInfo]=useState(false)
+        const [formErrors,setFormErrors]=useState({})
+        const erros={}
+
+        const handleChange=(e)=>{
+            const attri=e.target.name
+            if(attri=='name'){
+                setUser(e.target.value)
+            }else if(attri=='email'){
+                setEmail(e.target.value)
+            }else if(attri=='message'){
+                setMessage(e.target.value)
+            }else if(attri=='profession'){
+                setOption(e.target.value)
+            }else if(attri=='gender'){
+                setGender(e.target.value)
+            }
+        }
+
+        const handleCheckBox=(e)=>{
+            setIsChecked(e.target.checked)
+            
+            
+        }
+        const handleMsgFocus=()=>{
+            setMsgInfo(true)
+        }
+        const handleMsgBlur=()=>{
+            setMsgInfo(false)
+        }
+        const runValidations=()=>{
+            if(user.trim().length===0){
+                erros.name ="Name cannot be blank"
+            }
+            if(email.trim().length===0){
+                erros.email="Email cannot be blank"
+            }else if(!validator.isEmail(email)){
+                erros.email='invalid email format'
+            }
+
+        }
+        const handleSubmit=(e)=>{
+            e.preventDefault( )
+            runValidations()
+          if(Object.keys(erros).length===0){
+            setFormErrors({})  
+              const formData={
+                name:user,
+                email:email,
+                message:message,
+                option:option,
+                gender:isGender,
+                check:isChecked
+            }
+            console.log(formData)
+            setUser('')
+            setEmail('')
+            setMessage('')
+            setOption('')
+            setGender('')
+            setIsChecked(false)
+            setMsgInfo(false)
+
+          }else{
+            setFormErrors(erros)
+          }
+        }
+        return (
+            <div>
+                <form onSubmit={handleSubmit}>
+                    <h2>Enquiry Form</h2>
+                    <label>Name</label><br/>
+                    <input type="text" name='name' value={user} onChange={handleChange} /> 
+                    {
+                        formErrors.name && <span>{formErrors.name}</span>
+                    }
+                    <br/>
+
+
+                    
+                    <label>Email</label><br/>
+                    <input type="Email" name='email' value={email} onChange={handleChange} /> 
+                    {
+                        formErrors.email && <span>{formErrors.email}</span>
+                    }
+                    <br/>
+
+
+                    <label>Message</label><br/>
+                    <textarea value={message} name='message' onChange={handleChange} onFocus={handleMsgFocus} onBlur={handleMsgBlur} ></textarea> 
+                    {
+                        msgInfo && <span>Enter you education qualifications</span>
+                    }<br/>
+
+                    <label>Profession</label><br/>
+                    <select value={option} name='profession' onChange={handleChange}>
+                        <option value=''>Select profession</option>
+                        <option value="Working">Working </option>
+                        <option value="Not working">Not working</option>
+                        </select> <br/>
+
+                        <label>Gender</label><br/>
+                        <input type="radio" name='gender' value='male'  onChange={handleChange} checked={isGender=='male'}/>male
+                        <input type="radio" name='gender'value='female'  onChange={handleChange} checked={isGender=='female'}/>female <br/>
+
+                        <input type="checkbox" checked={isChecked} onChange={handleCheckBox} />Agree to terms and conditions <br/>
+
+
+                        <input type="submit" disabled={!isChecked}/>
+                        
+                    </form>
+                </div>
+        )
+      }
+        ReactDOM.createRoot(roothandle).render(<Form/>)
+    </script>
+  </body>
+</html>

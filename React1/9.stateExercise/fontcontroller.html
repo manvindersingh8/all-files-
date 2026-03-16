@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const roothandle = document.getElementById("root");
+      const { useState } = React;
+      function Fontcontroll(props) {
+        const [size, setSize] = useState(50);
+        const h1Style = { fontSize: size + "px", display: "inline" };
+
+        function increment() {
+          setSize(size + 5);
+        }
+        function decrement() {
+          if (size >= 20) {
+            setSize(size - 5);
+          } else {
+            alert("The font size is small");
+          }
+        }
+        return (
+          <div>
+            <button onClick={decrement}>-</button>
+            <h1 style={h1Style}>Manvinder singh</h1>
+            <button onClick={increment}>+</button>
+          </div>
+        );
+      }
+      ReactDOM.createRoot(roothandle).render(<Fontcontroll />);
+    </script>
+  </body>
+</html>

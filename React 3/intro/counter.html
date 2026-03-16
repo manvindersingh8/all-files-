@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script src="https://unpkg.com/redux@4.2.1/dist/redux.min.js"></script>
+    <script>
+      const {createStore,combineReducers}=Redux
+      const increment=()=>{
+        return {
+          type:'INCREMENT'
+        }
+      }
+      const decrement=()=>{
+        return {
+          type:'DECREMENT'
+        }
+      }
+      const reset=()=>{
+        return {
+          type:'RESET'
+        }
+      }
+      const increseby=(n)=>{
+        return {
+          type:'INCRESEBY',
+          payload:n
+        }
+      }
+      const intialState=0 
+      const countReducer= (state=intialState,action)=>{
+        if(action.type==='INCREMENT'){
+          return state+1
+        }
+        else if(action.type==="DECREMENT"){
+          return state-1
+        }
+        else if(action.type==='RESET'){
+          return state=intialState
+        }
+        else if(action.type==='INCRESEBY'){
+          return state+action.payload
+        }
+        
+        else {
+          return state
+        }
+        
+      }
+      const store=createStore(combineReducers({
+        count:countReducer
+      }))
+
+      store.subscribe(()=>{
+        console.log(store.getState())
+      })
+      store.dispatch(increment())
+      store.dispatch(increment())
+      store.dispatch(decrement())
+      store.dispatch(reset())
+      store.dispatch(increment())
+      store.dispatch(increment())
+      store.dispatch(decrement())
+      store.dispatch(increment())
+      store.dispatch(increseby(10))
+      store.dispatch(increment())
+      store.dispatch(decrement())
+      store.dispatch(increment())
+
+      
+    </script>
+  </body>
+</html>
